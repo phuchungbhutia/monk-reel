@@ -1,0 +1,36 @@
+# Rendered media — never commit videos/audio/frames (repo policy, enforced by CI)
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+frames/
+frames_nc/
+framesA/
+framesB/
+framesC/
+in/
+vo/
+work/
+out/
+*.ass.bak
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors / OS / secrets
+.vscode/
+.idea/
+.DS_Store
+.env
+*.log
+
+# Note: captions.ass is generated in your work folder; the generator is scripts/make_ass.py
+captions.ass

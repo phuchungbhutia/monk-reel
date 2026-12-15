@@ -92,6 +92,7 @@ Keep publish copy in the same simple, warm English as the script — no hype wor
 | `prompt/STORY-SCRIPT-PROMPT.md` | Master + short generation prompts (script, captions, shots, style lock) |
 | `reference/BREAKDOWN.md` | Measured reference breakdown (specs, style/media/sound measurements, uncertainties) |
 | `reference/PUBLISH-PACK.md` | Publish template + flagship reel's title, description, hashtags and tags |
+| `reference/SCRIPTS-01-10.md` + `reference/PUBLISH-PACKS-01-10.md` | Ten ready scripts (stone/lantern/coal/bowl/ink/lotus/sand/window/rice/gong) with accent props, kid-simple flags, and a publish pack each |
 | `scripts/render_full.py` | Full 60s renderer (7 shots, bubble, splash, close-up, ghost ending, music/SFX mix) |
 | `scripts/render_v3.py` | 10s inkwash-accent sample renderer (Version B proof) |
 | `scripts/render_samples.py` | Original 10s A/B samples + shared helpers (music, voice stretch) |

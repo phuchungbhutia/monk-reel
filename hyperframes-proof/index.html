@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --paper: #efe3c8;
+        --ink: #2b1d16;
+        --accent: #0096a5;
+        --font-caption: "Bahnschrift", "Arial Narrow", sans-serif;
+        --font-accent: Georgia, "Times New Roman", serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0; width: 1080px; height: 1920px;
+        overflow: hidden; background: var(--paper);
+      }
+      #root { width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" class="clip" data-start="0" data-duration="10" data-track-index="0">
+        <defs>
+          <filter id="boil0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+          <filter id="boil1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+          <filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+          <filter id="grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="5"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 .30  0 0 0 0 .24  0 0 0 0 .16  0 0 0 .20 0"/>
+          </filter>
+          <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <line x1="0" y1="0" x2="0" y2="14" stroke="#2b1d16" stroke-width="3" stroke-opacity=".28"/>
+          </pattern>
+          <radialGradient id="vig" cx="50%" cy="46%" r="78%">
+            <stop offset="62%" stop-color="#2b1d16" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#2b1d16" stop-opacity="0.20"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="1080" height="1920" fill="#efe3c8"/>
+        <ellipse cx="240" cy="700" rx="430" ry="60" fill="#ded0ae" opacity="0.22"/>
+        <ellipse cx="820" cy="880" rx="460" ry="52" fill="#e3d5b4" opacity="0.2"/>
+
+        <g id="ink" filter="url(#boil0)" stroke="#2b1d16" stroke-linejoin="round" stroke-linecap="round">
+          <!-- ground -->
+          <path d="M-20 1490 Q 270 1472 540 1488 T 1100 1482 L1100 1940 L-20 1940 Z" fill="#e9dcbc" stroke="none"/>
+          <path d="M-20 1490 Q 270 1472 540 1488 T 1100 1482" fill="none" stroke-width="5"/>
+          <!-- water lines -->
+          <path d="M-20 1568 Q 140 1554 300 1568 T 620 1566 T 950 1568 T 1100 1564" fill="none" stroke-width="4" opacity="0.75"/>
+          <path d="M-20 1622 Q 180 1608 360 1622 T 740 1620 T 1100 1622" fill="none" stroke-width="4" opacity="0.6"/>
+          <!-- teal pond (the one colour accent) -->
+          <g id="pond">
+            <ellipse cx="540" cy="1558" rx="332" ry="74" fill="#0096a5" stroke="#2b1d16" stroke-width="5"/>
+            <ellipse cx="500" cy="1498" rx="230" ry="46" fill="#35b5c4" opacity="0.55"/>
+            <path d="M300 1502 Q 400 1492 500 1502" fill="none" stroke="#bfeff2" stroke-width="5" opacity="0.8"/>
+            <!-- beat ripples (animated) -->
+            <ellipse id="r0" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+            <ellipse id="r1" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+            <ellipse id="r2" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+            <ellipse id="r3" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+            <ellipse id="r4" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+            <ellipse id="r5" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+            <ellipse id="r6" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+            <ellipse id="r7" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+            <ellipse id="r8" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+            <ellipse id="r9" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+            <ellipse id="r10" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+            <ellipse id="r11" cx="540" cy="1558" rx="40" ry="10" fill="none" stroke="#7fe3ee" stroke-width="5" opacity="0"/>
+          </g>
+          <!-- rocks -->
+          <ellipse cx="360" cy="1508" rx="128" ry="26" fill="#9a8468"/>
+          <ellipse cx="700" cy="1508" rx="128" ry="26" fill="#9a8468"/>
+
+          <!-- BOY (seeker) -->
+          <g id="boy">
+            <g id="boyBody">
+              <path d="M322 1246 C 312 1348 278 1438 248 1512 L 472 1512 C 442 1438 408 1348 398 1246 Z" fill="#2b1d16" stroke-width="6"/>
+              <path d="M322 1246 C 312 1348 278 1438 248 1512 L 472 1512 C 442 1438 408 1348 398 1246 Z" fill="url(#hatch)" stroke="none"/>
+              <path d="M342 1258 L 360 1318 L 380 1258" fill="none" stroke="#efe3c8" stroke-width="5"/>
+              <path d="M332 1338 m -27 0 a 27 27 0 1 1 54 0 a 19 19 0 1 1 -38 0 a 11 11 0 1 1 22 0" fill="none" stroke="#efe3c8" stroke-width="4"/>
+            </g>
+            <path d="M398 1292 Q 452 1370 468 1434" fill="none" stroke="#2b1d16" stroke-width="30"/>
+            <circle cx="472" cy="1446" r="17" fill="#f3e8cf" stroke-width="4"/>
+            <path d="M322 1292 Q 276 1370 262 1434" fill="none" stroke="#2b1d16" stroke-width="30"/>
+            <circle cx="260" cy="1446" r="17" fill="#f3e8cf" stroke-width="4"/>
+            <g id="boyHead">
+              <circle cx="365" cy="1178" r="59" fill="#f3e8cf" stroke-width="5"/>
+              <path d="M416 1170 L 444 1190 L 416 1204" fill="#f3e8cf" stroke-width="4"/>
+              <g id="boyEyes"><ellipse cx="387" cy="1172" rx="6" ry="10" fill="#2b1d16" stroke="none"/><circle cx="389" cy="1168" r="2.2" fill="#fff" stroke="none"/></g>
+              <path d="M408 1214 Q 420 1220 432 1214" fill="none" stroke-width="4"/>
+              <polygon points="258,1154 365,1012 472,1154" fill="#c9a86a" stroke-width="5"/>
+              <path d="M365 1018 L 300 1150 M365 1018 L 345 1152 M365 1018 L 380 1152 M365 1018 L 425 1150" fill="none" stroke="#8a6f45" stroke-width="3"/>
+            </g>
+          </g>
+
+          <!-- TEACHER (monk) -->
+          <g id="teacher">
+            <g id="teachBody">
+              <path d="M662 1246 C 652 1348 612 1438 578 1512 L 822 1512 C 788 1438 748 1348 738 1246 Z" fill="#2b1d16" stroke-width="6"/>
+              <path d="M662 1246 C 652 1348 612 1438 578 1512 L 822 1512 C 788 1438 748 1348 738 1246 Z" fill="url(#hatch)" stroke="none"/>
+              <path d="M682 1258 L 700 1318 L 720 1258" fill="none" stroke="#efe3c8" stroke-width="5"/>
+              <circle cx="700" cy="1348" r="7" fill="#efe3c8" stroke="none"/>
+              <circle cx="700" cy="1408" r="7" fill="#efe3c8" stroke="none"/>
+              <circle cx="700" cy="1468" r="7" fill="#efe3c8" stroke="none"/>
+            </g>
+            <path d="M752 1292 Q 798 1370 812 1434" fill="none" stroke="#2b1d16" stroke-width="34"/>
+            <circle cx="816" cy="1446" r="18" fill="#f3e8cf" stroke-width="4"/>
+            <g id="teachArm">
+              <path d="M662 1292 Q 628 1362 620 1422" fill="none" stroke="#2b1d16" stroke-width="32"/>
+              <circle cx="618" cy="1436" r="18" fill="#f3e8cf" stroke-width="4"/>
+            </g>
+            <g id="teachHead">
+              <circle cx="700" cy="1178" r="57" fill="#f3e8cf" stroke-width="5"/>
+              <path d="M650 1170 L 624 1190 L 650 1204" fill="#f3e8cf" stroke-width="4"/>
+              <g id="teachEyes"><ellipse cx="680" cy="1172" rx="6" ry="10" fill="#2b1d16" stroke="none"/><circle cx="682" cy="1168" r="2.2" fill="#fff" stroke="none"/></g>
+              <path d="M640 1214 Q 654 1220 668 1214" fill="none" stroke-width="4"/>
+              <path d="M748 1166 Q 760 1180 748 1196" fill="none" stroke-width="4"/>
+            </g>
+          </g>
+
+          <!-- grass tufts (sway) -->
+          <g id="grass1" fill="none" stroke-width="4">
+            <path d="M120 1524 q -6 -34 -18 -48 M132 1526 q 0 -38 8 -54 M144 1524 q 8 -32 22 -44"/>
+          </g>
+          <g id="grass2" fill="none" stroke-width="4">
+            <path d="M930 1524 q -6 -34 -18 -48 M942 1526 q 0 -38 8 -54 M954 1524 q 8 -32 22 -44"/>
+          </g>
+        </g>
+
+        <rect width="1080" height="1920" fill="url(#vig)"/>
+        <rect width="1080" height="1920" filter="url(#grain)"/>
+
+        <!-- captions: condensed sans base, teal bold-italic serif keyword -->
+        <g id="cap1" class="clip" data-start="0" data-duration="4.13" data-track-index="2" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="52" fill="#2b1d16" text-anchor="middle">
+          <text x="540" y="368">A seeker once asked a teacher</text>
+          <text x="540" y="442">how to <tspan font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="58" fill="#008896">quiet</tspan> a racing mind at night.</text>
+        </g>
+        <g id="cap2" class="clip" data-start="4.13" data-duration="1.34" data-track-index="2" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="52" fill="#2b1d16" text-anchor="middle">
+          <text x="540" y="368">This was the</text>
+          <text x="540" y="442"><tspan font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="58" fill="#008896">surprising</tspan> response:</text>
+        </g>
+        <g id="cap3" class="clip" data-start="5.47" data-duration="4.53" data-track-index="2" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="52" fill="#2b1d16" text-anchor="middle">
+          <text x="540" y="368">Sit on your mat and <tspan font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="58" fill="#008896">command</tspan></text>
+          <text x="540" y="442">your thoughts to be still.</text>
+        </g>
+      </svg>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // ink boil: cycle 3 displacement filters (every 1/6 s)
+      for (let i = 0; i < 60; i++) tl.set("#ink", { attr: { filter: "url(#boil" + (i % 3) + ")" } }, i / 6);
+      // idle breathing (staggered durations -> no twinning)
+      tl.to("#boyBody", { scaleY: 1.02, svgOrigin: "360 1512", duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: -1 }, 0);
+      tl.to("#teachBody", { scaleY: 1.018, svgOrigin: "700 1512", duration: 1.55, ease: "sine.inOut", yoyo: true, repeat: -1 }, 0.4);
+      // blinks (irregular, offset per character)
+      [1.7, 5.9, 8.8].forEach(function (t) {
+        tl.to("#boyEyes", { scaleY: 0.12, svgOrigin: "387 1172", duration: 0.06, yoyo: true, repeat: 1 }, t);
+      });
+      [2.6, 7.3].forEach(function (t) {
+        tl.to("#teachEyes", { scaleY: 0.12, svgOrigin: "680 1172", duration: 0.06, yoyo: true, repeat: 1 }, t);
+      });
+      // boy bows to the promise line (anticipation squash -> bow -> settle), sits up for instruction
+      tl.to("#boyBody", { scaleY: 0.93, scaleX: 1.05, svgOrigin: "360 1512", duration: 0.12, ease: "power2.out" }, 4.01);
+      tl.to("#boyBody", { scaleY: 1, scaleX: 1, duration: 0.18 }, 4.13);
+      tl.to("#boyHead", { rotation: 15, y: 26, svgOrigin: "365 1236", duration: 0.45, ease: "power2.out" }, 4.13);
+      tl.to("#boyHead", { rotation: 17.5, duration: 0.22, ease: "sine.out" }, 4.58);
+      tl.to("#boyHead", { rotation: 0, y: 0, duration: 0.55, ease: "elastic.out(1,0.45)" }, 5.47);
+      // teacher raises hand for the instruction, then lowers it
+      tl.to("#teachArm", { rotation: 125, svgOrigin: "662 1292", duration: 0.42, ease: "power2.out" }, 5.55);
+      tl.to("#teachHead", { rotation: -4, svgOrigin: "700 1236", duration: 0.4, ease: "sine.out" }, 5.6);
+      tl.to("#teachArm", { rotation: 0, duration: 0.65, ease: "power2.inOut" }, 7.9);
+      tl.to("#teachHead", { rotation: 0, duration: 0.5, ease: "sine.inOut" }, 8.0);
+      // grass sway (staggered)
+      tl.to("#grass1", { rotation: 3.5, svgOrigin: "132 1526", duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: -1 }, 0.2);
+      tl.to("#grass2", { rotation: -3, svgOrigin: "942 1526", duration: 1.35, ease: "sine.inOut", yoyo: true, repeat: -1 }, 0.65);
+      // beat ripples on the pond (72 BPM: every 0.8333 s from 0.45)
+      for (let k = 0; k < 12; k++) {
+        tl.fromTo("#r" + k,
+          { attr: { rx: 36, ry: 9 }, opacity: 0.95 },
+          { attr: { rx: 300, ry: 62 }, opacity: 0, duration: 2.3, ease: "power1.out" },
+          0.45 + k * 0.8333);
+      }
+      tl.set({}, {}, 10);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

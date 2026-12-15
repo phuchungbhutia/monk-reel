@@ -54,6 +54,7 @@ Flagship example built with this skill: *"Why Does Fighting Your Mind Keep You A
 - **Dual-font captions** — condensed sans base (Bahnschrift) with bold-italic serif (Georgia) keywords tinted to the accent colour, generated as ASS (`scripts/make_ass.py`)
 - **Donghua Mode-A grade** — ffmpeg `colorhold` keeps the accent hue while everything else crushes to ink; tuned contrast keeps cream paper clean (see `troubleshoot.md` §6.1)
 - **Publish pack per reel** — title options, short + full description, hashtags and tags generated from the template in `reference/PUBLISH-PACK.md`
+- **Two animation routes** — preferred HyperFrames ink-rig route (boiling outlines, breathing/blinking idles, anticipation+settle acting; proof in `hyperframes-proof/`) and the fast PIL reference renderer (`scripts/render_full.py`)
 
 ## Tech Stack
 | Layer | Technology |
@@ -79,6 +80,8 @@ monk-reel/
 ├── reference/
 │   ├── BREAKDOWN.md          # measured dissection of the source reel
 │   └── PUBLISH-PACK.md       # title/description/hashtags template + flagship example
+├── hyperframes-proof/
+│   └── index.html            # Route-R proof composition (opening 10s, boiling ink rigs)
 ├── scripts/
 │   ├── render_full.py        # full 60s renderer (scenes, ripples, music/SFX mix)
 │   ├── render_v3.py          # 10s inkwash-accent sample renderer
@@ -112,7 +115,7 @@ python scripts/ci_check.py
 1. Create a work folder (spaceless path), copy `scripts/*.py` into it. `render_samples.py` reads/writes under `$MONK_REEL_WORK` (default `./work`); `render_full.py` works in its own folder (`in/`, `vo/`, `frames/`).
 2. **Script:** paste `prompt/STORY-SCRIPT-PROMPT.md` (short version is enough for most reels) into your LLM with TOPIC / LESSON / LENGTH filled in. Keep the kid-simple pass: role names, shortest words, no filler.
 3. **Voice:** `edge-tts --voice en-GB-RyanNeural --rate=-12% --file spoken_oneline.txt --write-media in/vo.mp3` then trim the head silence only (`silenceremove` + `adelay=400` + `atempo` to fit; pad in Python — never `apad+atrim`, see `troubleshoot.md` §4.1).
-4. **Render:** `python render_full.py` → 1440 frames + `mix60.wav` (voice + 72 BPM bed + SFX). Assert frame count == duration × fps.
+4. **Render:** Route R (preferred): build from `hyperframes-proof/index.html` in a fresh HyperFrames portrait project (`npx hyperframes check` → snapshots → render → mux audio). Route P: `python render_full.py` → 1440 frames + `mix60.wav` (voice + 72 BPM bed + SFX). Assert frame count == duration × fps.
 5. **Captions:** `python make_ass.py` → `captions.ass` (dual-font, teal keywords). For the graded render, re-render frames without burned captions: `NOCAP=1 FRAMESDIR=frames_nc python render_full.py`.
 6. **Grade + export (1080×1920):**
    ```bash

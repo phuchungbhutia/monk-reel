@@ -82,6 +82,16 @@ Read this before debugging — most traps are environment-specific and repeat.
 - **Cause:** pauses are not word-proportional.
 - **Fix:** acceptable for fable pacing at ±0.5s; for word-accurate sync, run forced alignment (see the `tts-friendly-scripting` skill) and rebuild boundaries from word timestamps.
 
+### 6.3 HyperFrames rig QA: teal keyword contrast + safe-area sizing
+- **Problem:** `npx hyperframes check` fails contrast on teal keywords (`#0096A5` on cream = 2.55:1, need 3:1) and warns caption lines spill past TikTok/Shorts safe areas.
+- **Cause:** accent teal chosen for the pond is too light for small text on pale paper; 60px caption lines are near full-bleed width.
+- **Fix:** deepen keyword-only teal to `#008896` (≥3:1; pond graphic keeps the brighter teal), drop caption base to 52px / keyword 58px. Gate: `npx hyperframes check` must pass with 0 errors before snapshot review.
+
+### 6.4 SVG gesture rotation sign (arm raises across the body instead of up)
+- **Problem:** teacher's raised-hand gesture rotates the arm across his torso instead of lifting it.
+- **Cause:** SVG y-down coordinates — rotating a down-pointing arm group by −58° swings the opposite way from intent.
+- **Fix:** raise with a large **positive** rotation (≈+125° around the shoulder `svgOrigin`) for a down-left arm; verify with a mid-gesture snapshot (`--at` the gesture hold), not just the endpoints.
+
 ## 7. Publishing & repo
 
 ### 7.1 Media binaries creep into git

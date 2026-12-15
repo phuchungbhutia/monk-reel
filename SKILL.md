@@ -98,6 +98,7 @@ Keep publish copy in the same simple, warm English as the script — no hype wor
 | `scripts/make_ass.py` | Dual-font ASS caption generator (Bahnschrift base, Georgia teal-italic keywords) |
 | `scripts/ci_check.py` | CI validator (frontmatter, README sections, no-media policy, compile) |
 | `hyperframes-proof/index.html` | Route-R proof composition (opening 10s: boiling ink rigs, bow + gesture beats, beat ripples, dual-font captions) |
+| `CHANGELOG.md` | Update log (Keep a Changelog) — append an entry for every skill/repo change, in the same commit |
 
 ## Pitfalls (full log in `troubleshoot.md`)
 

@@ -34,6 +34,12 @@ else:
         if section not in rt:
             errors.append(f'README.md: missing section {section}')
 
+changelog = ROOT / 'CHANGELOG.md'
+if not changelog.exists():
+    errors.append('CHANGELOG.md missing (update log required — see SKILL.md)')
+elif '## [Unreleased]' not in changelog.read_text(encoding='utf-8', errors='replace'):
+    errors.append('CHANGELOG.md: missing "## [Unreleased]" section')
+
 for required in ('prompt/STORY-SCRIPT-PROMPT.md', 'reference/BREAKDOWN.md', 'reference/PUBLISH-PACK.md'):
     if not (ROOT / required).exists():
         errors.append(f'missing required file: {required}')

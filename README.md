@@ -73,6 +73,7 @@ monk-reel/
 ├── SKILL.md                  # the agent skill: hard rules + workflow
 ├── README.md                 # this file
 ├── LICENSE                   # MIT
+├── CHANGELOG.md              # update log (Keep a Changelog)
 ├── requirements.txt          # Pillow, numpy, edge-tts
 ├── troubleshoot.md           # every costly bug hit building this, with fixes
 ├── prompt/

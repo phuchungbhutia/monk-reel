@@ -1,0 +1,20 @@
+name: Lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Byte-compile scripts
+        run: python -m py_compile scripts/render_full.py scripts/render_v3.py scripts/render_samples.py scripts/make_ass.py scripts/ci_check.py
+      - name: Content checks (frontmatter, README sections, no-media policy)
+        run: python scripts/ci_check.py

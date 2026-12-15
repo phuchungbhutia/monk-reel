@@ -45,7 +45,7 @@ Use `prompt/STORY-SCRIPT-PROMPT.md` to generate title + timed script + caption b
 
 1. **Script:** generate with the prompt file. Verify: word count, promise line by ~7s, pivot metaphor, sensory close last, kid-simple pass done.
 2. **Voice:** `edge-tts --voice en-GB-RyanNeural --rate=-12%` (calm male) → keep natural pauses (do **not** aggressive-trim calm narration; a light pause trim is fine). Build a 60s voice track with ffmpeg (`silenceremove` start + `adelay=400` + `atempo` to fit; pad/trim in Python, never `apad+atrim` chains — see `troubleshoot.md` §4.1).
-3. **Render:** Route R (preferred): build the HyperFrames composition from `hyperframes-proof/index.html` (boiling ink rigs; `npx hyperframes check` + snapshots, then render and mux the audio mix). Route P: `python render_full.py` (full 60s, 1440 frames at 24fps, scenes + ripples + SFX/music mix `mix60.wav`) — or `render_v3.py` / `render_samples.py` for 10s samples. Sanity: frame count must equal `duration × fps` exactly.
+3. **Render:** Route R (preferred): build the HyperFrames composition from `hyperframes-full/index.html` (boiling ink rigs; `npx hyperframes check` + snapshots, then render, mux the audio mix, and apply the donghua grade). Route P: `python render_full.py` (full 60s, 1440 frames at 24fps, scenes + ripples + SFX/music mix `mix60.wav`) — or `render_v3.py` / `render_samples.py` for 10s samples. Sanity: frame count must equal `duration × fps` exactly.
 4. **Captions draft** are drawn in-frame during render; the **final** captions are burned at grade time from `make_ass.py` output (`captions.ass`, dual-font). For the grade render, re-render frames without captions: `NOCAP=1 FRAMESDIR=frames_nc python render_full.py`.
 5. **Donghua grade (Mode A, 1080×1920):**
    ```bash
@@ -59,7 +59,7 @@ Use `prompt/STORY-SCRIPT-PROMPT.md` to generate title + timed script + caption b
 
 ## Animation routes
 
-**Route R — HyperFrames ink rigs (preferred for new builds).** SVG characters with named parts (head, arms, body, eyes) animated by a GSAP timeline, in the `hand-drawn-cartoon` style: ink outlines **boil** via 3 cycling displacement filters swapped every 2 frames, paper grain + vignette, anticipation squash → move → elastic settle, breathing/blink idles with staggered phases (never twin). Proof of this route (opening 10s, same script/audio as the PIL samples): `hyperframes-proof/index.html` — copy it into a fresh `npx hyperframes init --resolution portrait` project, validate with `npx hyperframes check` (contrast ≥3:1 for teal keywords on cream; keep captions inside platform safe areas), snapshot every beat, then render and mux audio. Gesture rotations: SVG y-down means raising a down-pointing arm needs a large **positive** rotation (≈+125°) — see `troubleshoot.md` §6.3.
+**Route R — HyperFrames ink rigs (preferred for new builds).** SVG characters with named parts (head, arms, body, eyes) animated by a GSAP timeline, in the `hand-drawn-cartoon` style: ink outlines **boil** via 3 cycling displacement filters swapped every 2 frames, paper grain + vignette, anticipation squash → move → elastic settle, breathing/blink idles with staggered phases (never twin). Full60 build of this route: `hyperframes-full/index.html` (all 7 shots: strain, thought bubble, pond point + splash, standing pivot, gesture instruction, breath close-up, ghost-fade ending, with parallax mist layers and beat ripples) — copy it into a fresh `npx hyperframes init --resolution portrait` project, validate with `npx hyperframes check` (contrast ≥3:1 for teal keywords on cream; keep captions inside platform safe areas), snapshot every beat, then render and mux audio. Gesture rotations: SVG y-down means raising a down-pointing arm needs a large **positive** rotation (≈+125°) — see `troubleshoot.md` §6.3.
 
 **Route P — PIL reference renderer (kept for speed/simplicity).** `scripts/render_full.py` draws flat pose scenes and crossfades them (ghost dissolves). Fast and fully deterministic, but characters are simple silhouettes. Use it for drafts/samples or when HyperFrames is unavailable.
 
@@ -97,7 +97,7 @@ Keep publish copy in the same simple, warm English as the script — no hype wor
 | `scripts/render_samples.py` | Original 10s A/B samples + shared helpers (music, voice stretch) |
 | `scripts/make_ass.py` | Dual-font ASS caption generator (Bahnschrift base, Georgia teal-italic keywords) |
 | `scripts/ci_check.py` | CI validator (frontmatter, README sections, no-media policy, compile) |
-| `hyperframes-proof/index.html` | Route-R proof composition (opening 10s: boiling ink rigs, bow + gesture beats, beat ripples, dual-font captions) |
+| `hyperframes-full/index.html` | Route-R full composition (60s: boiling ink rigs, articulated arm/head arcs, parallax mist, bubble/splash/close-up shots, dual-font captions) |
 | `CHANGELOG.md` | Update log (Keep a Changelog) — append an entry for every skill/repo change, in the same commit |
 
 ## Pitfalls (full log in `troubleshoot.md`)

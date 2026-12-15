@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Full 60s Route-R composition (`hyperframes-full/index.html`, replaces the 10s proof): articulated SVG rigs with smooth arm/head arcs (strain lean, thought-bubble hands-up, pond point + splash burst, standing/cane pivot, raised-hand instruction, breath close-up, ghost-fade ending), parallax mist layers, boiling-ink filters, blinking/breathing idles. Earshot-generated SFX (water plips on beats, brush swishes, slap splash) in the v2 audio mix.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added
